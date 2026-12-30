@@ -35,21 +35,31 @@ h1 { margin:4px 0 0; font-size:27px; font-weight:700; letter-spacing:-.5px; }
 .in { background:#0f0f18; border:1px solid #2c2c40; color:#EDEBE4; border-radius:8px; padding:8px 10px;
   font-family:'JetBrains Mono',monospace; width:90px; font-size:14px; }
 input[type=range] { width:100%; accent-color:#E8B04B; }
-.chip { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:9px; margin:16px 0 18px; }
-.cat { text-align:left; cursor:pointer; background:#181824; border:1px solid #262636; border-radius:11px;
-  padding:11px 12px; color:#B7B5C4; transition:transform .12s, border-color .12s, background .12s;
-  display:flex; flex-direction:column; gap:7px; }
-.cat:hover { border-color:#3a3a52; background:#1d1d2c; transform:translateY(-1px); }
+.chip { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px 5px; margin:14px 0 12px; }
+.cat { cursor:pointer; background:#181824; border:1px solid #262636; border-radius:12px; min-width:0; min-height:72px;
+  padding:6px 1px; font-family:inherit; color:#EDEBE4; transition:border-color .12s, background .12s;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; }
+.cat:hover { border-color:#3a3a52; background:#1d1d2c; }
 .cat:focus-visible { outline:2px solid #E8B04B; outline-offset:2px; }
 .cat[data-on="1"] { border-color:#E8B04B; background:#20202f; color:#EDEBE4; box-shadow:0 0 0 1px #E8B04B inset; }
-.cat .ic { color:#7d7b93; } .cat[data-on="1"] .ic { color:#E8B04B; }
-.lab { font-weight:600; font-size:14px; letter-spacing:.2px; }
-.sub { font-size:11px; color:#6f6d82; line-height:1.3; }
-.card { position:relative; border-radius:14px; padding:18px 20px; overflow:hidden; background:#1a1a28;
+.cat .ic { color:#E8B04B; } .cat[data-on="1"] .ic { color:#E8B04B; }
+.lab { font-weight:600; font-size:10.5px; line-height:1.15; text-align:center; }
+@media (max-width:359px){ .lab{ font-size:9.5px; } }
+.hint { text-align:center; color:#8b8aa0; font-size:13px; padding:6px 0; }
+.sheet { position:fixed; left:0; right:0; bottom:0; z-index:20; max-width:640px; margin:0 auto; max-height:72vh; max-height:72dvh;
+  overflow-y:auto; overscroll-behavior:contain; background:#181826; border-top:2px solid #E8B04B; border-radius:20px 20px 0 0;
+  box-shadow:0 -18px 48px rgba(0,0,0,.7); padding:8px 14px calc(12px + env(safe-area-inset-bottom)); }
+.sheet-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
+.sheet-title { font-size:14px; font-weight:700; }
+.sheet-sub { font-size:11px; color:#9a98ae; margin-top:1px; }
+.sheet-x { flex-shrink:0; width:40px; height:40px; border-radius:20px; border:1px solid #3a3a52; background:#20202f; color:#EDEBE4; font-size:19px; cursor:pointer; }
+.sheet-more { width:100%; min-height:40px; background:none; border:none; color:#E8B04B; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+.sheet:not(.open) .trk .trk-row, .sheet:not(.open) #tracker .trk > .note { display:none; }
+.card { position:relative; border-radius:14px; padding:12px 14px; overflow:hidden; background:#1a1a28;
   box-shadow:0 0 0 1px #E8B04B, 0 14px 40px -12px rgba(232,176,75,.4); }
 .card .glow { position:absolute; inset:0; background:radial-gradient(120% 100% at 100% 0%, rgba(232,176,75,.16), transparent 60%); }
 .cchip { width:30px; height:22px; border-radius:5px; background:linear-gradient(135deg,#E8B04B,#b9832d); }
-.cimg { height:40px; width:auto; border-radius:6px; display:block; box-shadow:0 2px 9px rgba(0,0,0,.45); }
+.cimg { height:34px; width:auto; border-radius:6px; display:block; box-shadow:0 2px 9px rgba(0,0,0,.45); }
 .cfallback { width:63px; height:40px; border-radius:6px; background:#CC0000; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 9px rgba(0,0,0,.45); }
 .cfallback svg { width:26px; height:26px; }
 .runner { display:flex; align-items:center; gap:12px; padding:11px 13px; border-radius:10px;
@@ -62,7 +72,7 @@ input[type=range] { width:100%; accent-color:#E8B04B; }
   font-size:12.5px; line-height:1.5; color:#f0c891; display:flex; gap:9px; }
 .warn b { color:#E8B04B; }
 .trk { background:#14141f; border:1px solid #26263a; border-radius:12px; padding:13px 15px; }
-.trk.in-card { position:relative; background:transparent; border:none; border-top:1px solid #3a3322; border-radius:0; padding:14px 0 0; margin-top:14px; }
+.trk.in-card { position:relative; background:transparent; border:none; border-top:1px solid #3a3322; border-radius:0; padding:10px 0 0; margin-top:10px; }
 .trk-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
 .trk-lab { font-size:11px; letter-spacing:2px; color:#9c9ab0; font-weight:600; }
 .trk-amt { font-size:15px; font-weight:700; }
@@ -78,7 +88,7 @@ input[type=range] { width:100%; accent-color:#E8B04B; }
 .trk .in { width:110px; }
 .trk-link { background:none; border:none; color:#8b8aa0; font-family:inherit; font-size:12px; cursor:pointer; text-decoration:underline; padding:0; }
 @media (prefers-reduced-motion:reduce){ .trk-fill{ transition:none; } }
-@media (max-width:520px){ .wrap{ padding:16px 14px 30px; } .chip{ grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); } }
+@media (max-width:520px){ .wrap{ padding:16px 14px 30px; } }
 @media (prefers-reduced-motion:reduce){ .cat{ transition:none; } }
 
 [hidden]{ display:none !important; }
@@ -154,7 +164,8 @@ input[type=range] { width:100%; accent-color:#E8B04B; }
   </div>
   <div id="viewBest" role="tabpanel" aria-labelledby="tabBest">
     <div class="chip" id="chips"></div>
-    <div id="result"><div class="empty">Tap a category to see your best card.</div></div>
+    <div class="hint" id="hint">Tap a category to see your best card.</div>
+    <div id="result" role="region" aria-label="Best card" aria-live="polite" hidden></div>
   </div>
   <div id="viewOverview" role="tabpanel" aria-labelledby="tabOverview" hidden></div>
   <div class="foot" id="foot"></div>
@@ -430,15 +441,34 @@ function renderSettings(){
   const cpp=document.getElementById('cpp'); if(cpp) cpp.oninput=()=>{ S.chaseCpp=parseFloat(cpp.value); save(); renderSettings(); renderResult(); };
 }
 
+// Grid order (most used first) and the short names shown on the tiles.
+const TILES = [ ['groceries','Groceries'], ['dining','Dining'], ['amazon','Amazon'], ['wholefoods','Whole Foods'], ['online','Online'],
+  ['onlinegrocery','Online grocery'], ['gas','Gas / EV'], ['costco','Costco'], ['targetstore','Target store'], ['targetonline','Target.com'],
+  ['pharmacy','Drugstores'], ['streaming','Streaming'], ['transit','Transit'], ['traveldirect','Travel direct'], ['travelportal','Chase Travel'],
+  ['entertainment','Events'], ['general','Everything else'] ];
+let sheetMore = false;
 function renderChips(){
   const el = document.getElementById('chips');
-  el.innerHTML = CATS.map(c=>`
-    <button class="cat" data-k="${c.key}" data-on="${sel===c.key?1:0}" aria-pressed="${sel===c.key}">
+  el.innerHTML = TILES.map(([k, name])=>{ const c = CATS.find(x=>x.key===k); return `
+    <button class="cat" data-k="${k}" data-on="${sel===k?1:0}" aria-pressed="${sel===k}" aria-label="${c.label}">
       <span class="ic">${icon(c.icon)}</span>
-      <span><span class="lab">${c.label}</span><br><span class="sub">${c.sub}</span></span>
-    </button>`).join('');
-  el.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{ sel=b.dataset.k; renderChips(); renderResult(); scrollToResult(); });
+      <span class="lab">${name}</span>
+    </button>`; }).join('');
+  el.querySelectorAll('.cat').forEach(b=>b.onclick=()=>pick(sel===b.dataset.k ? null : b.dataset.k));
 }
+// Choose a category (null closes the sheet). The page never scrolls on its own.
+function pick(k){
+  const el = document.getElementById('result');
+  sel = k; sheetMore = false; trkEditing = false; ccrEditing = false;
+  renderChips(); renderResult(); el.scrollTop = 0;
+}
+// Leave room under the page so every tile and the footer can scroll clear of the sheet.
+function fitSheet(){
+  const el = document.getElementById('result');
+  document.querySelector('.wrap').style.paddingBottom = (el.offsetHeight && !el.hidden) ? (el.offsetHeight + 16) + 'px' : '';
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape' && sel) pick(null); });
+if('ResizeObserver' in window) new ResizeObserver(fitSheet).observe(document.getElementById('result'));
 
 function fmtDate(s){
   const [y,m,d] = s.split('-').map(Number);
@@ -448,7 +478,10 @@ function fmtDate(s){
 function renderResult(){
   const el = document.getElementById('result');
   const rawCat = CATS.find(c=>c.key===sel);
-  if(!rawCat){ el.innerHTML='<div class="empty">Tap a category to see your best card.</div>'; return; }
+  document.getElementById('hint').hidden = !!rawCat;
+  el.hidden = !rawCat;
+  el.className = 'sheet' + (sheetMore ? ' open' : '');
+  if(!rawCat){ el.innerHTML=''; fitSheet(); return; }
   const cat = withQuarter(rawCat);
   const q = currentQuarter();
   let notes = cat.notes.slice();
@@ -478,49 +511,48 @@ function renderResult(){
       : 'Customized Cash '+eff+'% applies to the first '+money(CCR_CAP)+' per quarter (online + grocery/wholesale combined) — '+money(ccrLeft())+' left through '+fmtDate(cq.end)+'.'
     ].concat(notes);
   }
-  const runners = rows.slice(1).filter(r=>!r.tie).map(r=>`
+  const runnerRows = rows.slice(1).filter(r=>!r.tie).map(r=>`
     <div class="runner">
       <div class="stripe" style="background:${CARDS[r.key].band}"></div>
       <div style="flex:1"><div style="font-size:14px;font-weight:600">${CARDS[r.key].short}</div>
       <div style="font-size:11px;color:#6f6d82">${CARDS[r.key].issuer}</div></div>
-      <div class="mono" style="font-size:17px;color:#b7b5c4">${fmt(r.rate)}%</div>
-    </div>`).join('');
+      <div class="mono" style="font-size:16px;color:#b7b5c4">${fmt(r.rate)}%</div>
+    </div>`);
+  // Compact by default: the winner, one backup, and everything else behind "More".
   el.innerHTML = `
-    <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="sheet-head">
+      <div><div class="sheet-title">${rawCat.label}</div><div class="sheet-sub">${rawCat.sub}</div></div>
+      <button class="sheet-x" id="sheetX" aria-label="Close">&times;</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
       <div class="card">
         <div class="glow"></div>
-        <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start">
-          <div>
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              ${ICON_IMG[w.key] ? `<img class="cimg" src="${ICON_IMG[w.key]}" alt="${CARDS[w.key].short}">` : `<div class="cfallback" style="background:${CARDS[w.key].band}">${CARDS[w.key].mark ? `<span style="font-weight:700;font-size:15px;letter-spacing:.5px">${CARDS[w.key].mark}</span>` : icon('target')}</div>`}
-              <span class="mono" style="font-size:11px;letter-spacing:2px;color:#9c9ab0">${CARDS[w.key].issuer}</span>
-              ${ties.length>1?'<span style="font-size:11px;color:#E8B04B;font-weight:600">· TIE</span>':''}
-            </div>
-            <div style="font-size:20px;font-weight:700;letter-spacing:-.3px;line-height:1.15;max-width:230px">${CARDS[w.key].name}</div>
+        <div style="position:relative;display:flex;align-items:center;gap:11px">
+          ${ICON_IMG[w.key] ? `<img class="cimg" src="${ICON_IMG[w.key]}" alt="">` : `<div class="cfallback" style="background:${CARDS[w.key].band};width:54px;height:34px">${CARDS[w.key].mark ? `<span style="font-weight:700;font-size:14px">${CARDS[w.key].mark}</span>` : icon('target')}</div>`}
+          <div style="flex:1;min-width:0">
+            <div style="font-size:16px;font-weight:700;line-height:1.2">${CARDS[w.key].name}</div>
+            <div class="mono" style="font-size:10px;letter-spacing:2px;color:#9c9ab0;margin-top:2px">${CARDS[w.key].issuer}${ties.length>1?' <span style="color:#E8B04B">· TIE</span>':''}</div>
           </div>
-          <div style="text-align:right">
-            <div class="mono" style="font-size:40px;font-weight:700;color:#E8B04B;line-height:1">${fmt(w.rate)}<span style="font-size:20px">%</span></div>
-            <div style="font-size:11px;color:#8b8aa0;margin-top:4px">effective back</div>
-          </div>
+          <div class="mono" style="font-size:30px;font-weight:700;color:#E8B04B;line-height:1">${fmt(w.rate)}<span style="font-size:17px">%</span></div>
         </div>
-        ${ties.length>1?`<div class="note" style="position:relative;margin-top:12px;color:#c9b892">Also ties: ${ties.slice(1).map(t=>CARDS[t.key].short).join(', ')} — pick by protections/points.</div>`:''}
+        ${ties.length>1?`<div class="note" style="position:relative;margin-top:8px;color:#c9b892">Also ties: ${ties.slice(1).map(t=>CARDS[t.key].short).join(', ')} — pick by protections/points.</div>`:''}
         ${trkIn?'<div id="tracker" data-in="1"></div>':''}
         ${ccrIn?'<div id="ccrTracker" data-in="1"></div>':''}
       </div>
-      ${trkBelow?'<div id="tracker"></div>':''}
-      <div style="display:flex;flex-direction:column;gap:7px">${runners}</div>
-      <div class="notebox">${notes.map(n=>`<div class="note" style="display:flex;gap:8px"><span style="color:#E8B04B">›</span><span>${n}</span></div>`).join('')}</div>
+      ${runnerRows[0] || ''}
+      ${sheetMore ? `
+        ${trkBelow?'<div id="tracker"></div>':''}
+        ${runnerRows.slice(1).join('')}
+        <div class="notebox">${notes.map(n=>`<div class="note" style="display:flex;gap:8px"><span style="color:#E8B04B">›</span><span>${n}</span></div>`).join('')}</div>` : ''}
+      <button class="sheet-more" id="sheetMore" aria-expanded="${sheetMore}">${sheetMore ? 'Show less' : ((trkIn||ccrIn) ? 'More: add spend, other cards, notes' : 'More: other cards and notes')}</button>
     </div>`;
+  document.getElementById('sheetX').onclick = () => pick(null);
+  document.getElementById('sheetMore').onclick = () => { sheetMore = !sheetMore; renderResult(); };
   renderTracker();
   renderCcrTracker();
+  fitSheet();
 }
 
-function scrollToResult(){
-  const el = document.getElementById('result');
-  if(!el) return;
-  const smooth = !window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  requestAnimationFrame(()=>{ el.scrollIntoView({ behavior: smooth?'smooth':'auto', block:'nearest' }); });
-}
 function renderChrome(){
   const q = currentQuarter();
   const eb = document.getElementById('eyebrow');
