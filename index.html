@@ -191,14 +191,14 @@ const CATS = [
     rates:{ paypal:5, ccr:2, csp:1, ucr:1, prime:1 }, accepts:['paypal','ccr','csp','ucr','prime'],
     notes:['Costco warehouses take Visa credit and debit cards only — Freedom Flex, Target (Mastercard credit) and Amex won’t work.','Chase and Amex grocery bonuses exclude wholesale clubs anyway.','PayPal Debit 5% counts Costco as groceries; $1,000/mo cap, shared with other grocery spend.','Over the PayPal cap, CCR’s 2% wholesale-club rate is next best, but it eats into the $2,500/qtr cap you save for online shopping.'] },
   { key:'wholefoods', label:'Whole Foods', sub:'In store or online', icon:'leaf',
-    rates:{ prime:5, amex:3, ccr:2, ff:1, csp:1 }, prefer:{ prime:1 },
+    rates:{ prime:5, amex:3, ccr:2, ff:1, csp:1 }, pin:'prime',
     notes:['Prime Visa earns 5% at Whole Foods with your Prime membership, with no cap. Not through Instacart or on Whole Foods gift cards.','When Freedom Flex has a grocery bonus, it also covers Whole Foods, but Prime Visa matches it with no cap, so save Freedom’s cap for other grocery stores.'] },
   { key:'online', label:'Online shopping', sub:'General online retail', icon:'monitor',
     rates:{ ff:1, csp:1, ccr:3, amex:3 },
     notes:['This is your CCR 3% choice category.','Amazon has its own category: Prime Visa earns 5% there.'] },
   { key:'amazon', label:'Amazon', sub:'Amazon.com & Amazon Fresh', icon:'box',
-    rates:{ prime:5, ccr:3, amex:3, ff:1, csp:1 }, prefer:{ prime:1 },
-    notes:['Prime Visa earns 5% on Amazon.com and Amazon Fresh with your Prime membership, with no cap. Not on Amazon Pay at other sites.','At a 75% BofA boost, Customized Cash (5.25%) edges out Prime Visa until its $2,500/qtr cap is used; at 50% or 25%, Prime Visa wins.','Prime Visa points are worth 1¢ each and can’t be moved into Chase Ultimate Rewards.'] },
+    rates:{ prime:5, ccr:3, amex:3, ff:1, csp:1 }, pin:'prime',
+    notes:['Prime Visa earns 5% on Amazon.com and Amazon Fresh with your Prime membership, with no cap. Not on Amazon Pay at other sites.','Always use Prime Visa here: 5% with no cap, which keeps the Customized Cash cap for other online shopping.','Prime Visa points are worth 1¢ each and can’t be moved into Chase Ultimate Rewards.'] },
   { key:'gas', label:'Gas', sub:'Gas & EV charging', icon:'pump', rotating:true,
     rates:{ ff:1, csp:1, ccr:1, amex:3, prime:2 },
     notes:['Amex earns 3% at U.S. gas stations year-round.','Prime Visa earns 2% at gas stations.'] },
@@ -362,9 +362,9 @@ function ranking(cat){
     .filter(k => cat.accepts ? cat.accepts.includes(k) : true);
   const rows = keys.map(k => ({ key:k, rate: effective(k, cat) }));
   const pr = cat.travel ? { csp:2, ff:1 } : (cat.prefer || {});
-  rows.sort((a,b)=> (b.rate - a.rate) || ((pr[b.key]||0) - (pr[a.key]||0)));
+  rows.sort((a,b)=> ((b.key===cat.pin) - (a.key===cat.pin)) || (b.rate - a.rate) || ((pr[b.key]||0) - (pr[a.key]||0)));
   const top = rows[0].rate;
-  rows.forEach(r => r.tie = (top - r.rate) < 0.05);
+  rows.forEach(r => r.tie = cat.pin ? r.key===cat.pin : (top - r.rate) < 0.05);
   // Travel: Sapphire's protections break a tie with Freedom Flex, so Freedom isn't a co-winner.
   if(cat.travel && rows[0].key==='csp') rows.forEach(r => { if(r.key==='ff' || r.key==='prime') r.tie=false; });
   return rows;
@@ -468,12 +468,10 @@ function renderResult(){
   const isBonusCat = !!(q && q.ffBonus[rawCat.key]);
   const trkIn = isBonusCat && w.key==='ff';
   const trkBelow = isBonusCat && !trkIn && ffCapHit(q);
-  // Customized Cash tracker: inside the card when CCR wins on its bonus rate;
-  // below the winner once the cap is hit (so the total can still be corrected).
+  // Customized Cash tracker: shown only when CCR is the top pick.
   const isCcrCat = (rawCat.rates.ccr || 1) >= 2;
   const ccrIn = isCcrCat && w.key==='ccr';
-  const ccrBelow = isCcrCat && !ccrIn && ccrCapHit();
-  if(isCcrCat){
+  if(isCcrCat && !rawCat.pin){
     const cq = calQuarter(), eff = fmt(rawCat.rates.ccr * (1 + S.bofaBoost));
     notes = [ ccrCapHit()
       ? 'Customized Cash has hit its '+money(CCR_CAP)+' quarterly cap — shown at its base rate until '+fmtDate(cq.end)+'.'
@@ -510,7 +508,6 @@ function renderResult(){
         ${ccrIn?'<div id="ccrTracker" data-in="1"></div>':''}
       </div>
       ${trkBelow?'<div id="tracker"></div>':''}
-      ${ccrBelow?'<div id="ccrTracker"></div>':''}
       <div style="display:flex;flex-direction:column;gap:7px">${runners}</div>
       <div class="notebox">${notes.map(n=>`<div class="note" style="display:flex;gap:8px"><span style="color:#E8B04B">›</span><span>${n}</span></div>`).join('')}</div>
     </div>`;
