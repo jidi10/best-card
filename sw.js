@@ -1,6 +1,6 @@
 // Best Card service worker
 // Bump VERSION on every publish to force the home-screen shortcut to update.
-const VERSION = '2026-12-30c';
+const VERSION = '2026-12-30d';
 const CACHE = 'bestcard-' + VERSION;
 
 // Files safe to pre-cache for offline use.
